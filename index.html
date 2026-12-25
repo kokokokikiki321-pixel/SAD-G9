@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Care Centre | Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="announcementBar" class="announcement-bar hidden"></div>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+            <circle cx="5.5" cy="9.5" r="2.2" />
+            <circle cx="9.5" cy="6" r="2.3" />
+            <circle cx="14.5" cy="6" r="2.3" />
+            <circle cx="18.5" cy="9.5" r="2.2" />
+            <path d="M12 11c-3.3 0-6 2.3-6 5.2 0 1.7 1.3 2.8 3 2.8 1.1 0 2-.5 3-.5s1.9.5 3 .5c1.7 0 3-1.1 3-2.8 0-2.9-2.7-5.2-6-5.2z" />
+          </svg>
+        </span>
+        <span class="brand-name">Pet Care Centre</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="adopt.html">Adopt</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" id="navAuthLink">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">Kuala Terengganu's Trusted Pet Sanctuary</span>
+          <h1>Your Pet's Home Away From Home</h1>
+          <p>
+            Compassionate grooming, cosy pet hotel stays, and responsible animal adoption
+            all under one roof. Giving your furry companions the love and care they deserve.
+          </p>
+          <div class="hero-actions">
+            <a href="contact.html" class="btn btn-primary">Book an Appointment</a>
+            <a href="services.html" class="btn btn-outline">View Packages</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="images/PetHappy.jpg" alt="Happy dog and cat at Pet Care Centre" class="illustration-card hero-photo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Summary -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">SERVICE SUMMARY</span>
+          <h2>Complete Care for Every Companion</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card service-card">
+            <div class="card-illustration">
+              <img src="images/PetGrooming.jpg" alt="Pet Grooming" />
+            </div>
+            <h3>Pet Grooming</h3>
+            <p>
+              Gentle baths, coat brushing, haircuts, and nail trimming to help your pet
+              look and feel their best.
+            </p>
+            <a href="services.html" class="text-link">Learn More →</a>
+          </article>
+
+          <article class="card service-card">
+            <div class="card-illustration">
+              <img src="images/PetHotel.jpg" alt="Pet Hotel" />
+            </div>
+            <h3>Pet Hotel</h3>
+            <p>
+              A clean, cosy place to stay, with daily feeding routines, supervised play,
+              and regular care updates.
+            </p>
+            <a href="services.html" class="text-link">Learn More →</a>
+          </article>
+
+          <article class="card service-card">
+            <div class="card-illustration">
+              <img src="images/PetAdoption.jpg" alt="Pet Adoption" />
+            </div>
+            <h3>Pet Adoption</h3>
+            <p>
+              Meet pets looking for a loving home and learn about responsible adoption
+              requirements and readiness.
+            </p>
+            <a href="adopt.html" class="text-link">Learn More →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commitment Banner -->
+    <section class="commitment-banner">
+      <div class="container commitment-inner">
+        <h2>Our Commitment to Compassionate Care</h2>
+        <p>
+          "We believe every pet deserves loving, individual attention. Our trained staff
+          provides a safe, comfortable, and enriching environment to ensure your pet feels
+          right at home while you're away."
+        </p>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">TESTIMONIALS</span>
+          <h2>What Pet Parents Say</h2>
+        </div>
+        <div class="grid-2">
+          <blockquote class="card testimonial-card">
+            <div class="avatar-circle" aria-hidden="true">AR</div>
+            <div>
+              <p>
+                "PawHaven took such great care of Max during our holiday. He came home happy,
+                energetic, and clearly well-loved. We won't trust anyone else."
+              </p>
+              <cite>— Aisyah Rahman, Pet Parent</cite>
+            </div>
+          </blockquote>
+
+          <blockquote class="card testimonial-card">
+            <div class="avatar-circle amber" aria-hidden="true">DK</div>
+            <div>
+              <p>
+                "The staff is incredibly attentive and sent regular updates. Knowing Luna
+                was in good hands gave us complete peace of mind."
+              </p>
+              <cite>— Daniel Koh, Pet Parent</cite>
+            </div>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-strip">
+      <div class="container cta-strip-inner">
+        <h2>Ready to give your pet the best care?</h2>
+        <a href="contact.html" class="btn btn-primary">Book Now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>About Pet Care Centre</h4>
+        <p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Lot+30863,+Jalan+Lapangan+Terbang,+Taman+Yayasan,+21300+Kuala+Terengganu,+Terengganu" target="_blank" rel="noopener noreferrer">
+            Lot 30863, Jalan Lapangan Terbang,<br />
+            Taman Yayasan, 21300<br />
+            Kuala Terengganu, Terengganu
+          </a>
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services & Pricing</a></li>
+          <li><a href="adopt.html">Adopt a Pet</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html">Pet Care Tips / Blog</a></li>
+          <li><a href="contact.html">Contact & Booking</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="admin.html">Admin Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Details</h4>
+        <p>Phone: <a href="tel:+60108450911">010-8450911</a></p>
+        <p>Email: <a href="mailto:contact@AyohCatPetHotel%26Spa.com?subject=Pet%20Care%20Centre%20Enquiry">contact@AyohCatPetHotel&amp;Spa.com</a></p>
+        <p>Hours: Mon - Sun (10.00 AM - 6.00 PM)</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PetCareCentre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

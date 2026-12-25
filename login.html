@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Login | Pet Care Centre</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="announcementBar" class="announcement-bar hidden"></div>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+            <circle cx="5.5" cy="9.5" r="2.2" />
+            <circle cx="9.5" cy="6" r="2.3" />
+            <circle cx="14.5" cy="6" r="2.3" />
+            <circle cx="18.5" cy="9.5" r="2.2" />
+            <path d="M12 11c-3.3 0-6 2.3-6 5.2 0 1.7 1.3 2.8 3 2.8 1.1 0 2-.5 3-.5s1.9.5 3 .5c1.7 0 3-1.1 3-2.8 0-2.9-2.7-5.2-6-5.2z" />
+          </svg>
+        </span>
+        <span class="brand-name">Pet Care Centre</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="adopt.html">Adopt</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" id="navAuthLink" class="active">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>User Login</h1>
+        <p>Secure access for Pet Care Centre</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="auth-wrapper">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" id="tabCustomer" class="auth-tab active" role="tab" aria-selected="true">Customer Login</button>
+            <button type="button" id="tabAdmin" class="auth-tab" role="tab" aria-selected="false">Admin Login</button>
+          </div>
+
+          <div class="card auth-card">
+            <div id="demoHint" class="demo-hint"></div>
+
+            <form id="loginForm" novalidate>
+              <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="text" id="loginEmail" placeholder="Enter your email" required />
+              </div>
+
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required />
+              </div>
+
+              <button type="submit" class="btn btn-dark btn-block" id="btnSignIn">Sign In</button>
+
+              <div class="auth-row" style="margin-top:14px;">
+                <a href="#" id="forgotPasswordLink">Forgot password?</a>
+                <label class="inline-check">
+                  <input type="checkbox" id="rememberMe" />
+                  <span>Remember me</span>
+                </label>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-block" id="btnLoginDashboard" style="margin-top:8px;">
+                LOGIN TO DASHBOARD
+              </button>
+            </form>
+
+            <div id="loginFeedback" class="feedback-box hidden" role="status"></div>
+
+            <p id="registerRow" class="auth-switch">
+              Don't have a customer account? <a href="#" id="openRegisterLink">Register / Sign Up</a>
+            </p>
+
+            <div class="auth-note-box">
+              Note: For authorized administrators only.<br />
+              Unauthorised access attempts are logged.
+            </div>
+
+            <div class="auth-security">
+              <p class="auth-security-title">AUTHENTICATION / SECURITY FEATURES</p>
+              <div class="auth-row">
+                <label class="inline-check">
+                  <input type="checkbox" id="require2fa" />
+                  <span>Require 2FA / OTP?</span>
+                </label>
+                <span class="small-muted">or</span>
+                <span class="small-muted">Having trouble? <a href="contact.html">Contact IT Support</a></span>
+              </div>
+              <p class="ssl-badge">🔒 Secure SSL Session</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal" id="registerModal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" id="closeRegisterModal" aria-label="Close modal">&times;</button>
+        <h2>Register Customer Account</h2>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="regName">Full Name *</label>
+            <input type="text" id="regName" placeholder="Full Name" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address *</label>
+            <input type="email" id="regEmail" placeholder="Email Address" required />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password *</label>
+            <input type="password" id="regPassword" placeholder="Create password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>About Pet Care Centre</h4>
+        <p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Lot+30863,+Jalan+Lapangan+Terbang,+Taman+Yayasan,+21300+Kuala+Terengganu,+Terengganu" target="_blank" rel="noopener noreferrer">
+            Lot 30863, Jalan Lapangan Terbang,<br />
+            Taman Yayasan, 21300<br />
+            Kuala Terengganu, Terengganu
+          </a>
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services &amp; Pricing</a></li>
+          <li><a href="adopt.html">Adopt a Pet</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html">Pet Care Tips / Blog</a></li>
+          <li><a href="contact.html">Contact &amp; Booking</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="admin.html">Admin Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Details</h4>
+        <p>Phone: <a href="tel:+60108450911">010-8450911</a></p>
+        <p>Email: <a href="mailto:contact@AyohCatPetHotel%26Spa.com?subject=Pet%20Care%20Centre%20Enquiry">contact@AyohCatPetHotel&amp;Spa.com</a></p>
+        <p>Hours: Mon - Sun (10.00 AM - 6.00 PM)</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PetCareCentre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

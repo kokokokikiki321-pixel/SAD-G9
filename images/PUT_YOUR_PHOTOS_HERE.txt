@@ -1,0 +1,35 @@
+Put your own photos inside this webbase/images/ folder using these exact filenames:
+
+HOME PAGE (index.html):
+- hero.jpg
+- service-grooming.jpg
+- service-hotel.jpg
+- service-adoption.jpg
+
+ABOUT PAGE (about.html):
+- about-story.jpg
+- vet.jpg
+- groomer.jpg
+- assistant.jpg
+
+ADOPT & ADMIN PAGES (adopt.html, admin.html):
+- pet-bella.jpg
+- pet-rocky.jpg
+- pet-luna.jpg
+- pet-default.jpg (used when admin adds a new pet)
+
+GALLERY PAGE (gallery.html):
+- gallery-before.jpg
+- gallery-after.jpg
+- gallery-bath.jpg
+- gallery-hotel.jpg
+- gallery-play.jpg
+- gallery-happy.jpg
+
+BLOG PAGE (blog.html):
+- blog-coat.jpg
+- blog-food.jpg
+- blog-vaccine.jpg
+
+CONTACT PAGE (contact.html):
+- map.jpg

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Pet Care Centre</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="announcementBar" class="announcement-bar hidden"></div>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+            <circle cx="5.5" cy="9.5" r="2.2" />
+            <circle cx="9.5" cy="6" r="2.3" />
+            <circle cx="14.5" cy="6" r="2.3" />
+            <circle cx="18.5" cy="9.5" r="2.2" />
+            <path d="M12 11c-3.3 0-6 2.3-6 5.2 0 1.7 1.3 2.8 3 2.8 1.1 0 2-.5 3-.5s1.9.5 3 .5c1.7 0 3-1.1 3-2.8 0-2.9-2.7-5.2-6-5.2z" />
+          </svg>
+        </span>
+        <span class="brand-name">Pet Care Centre</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="adopt.html">Adopt</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" id="navAuthLink">Login</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Admin Dashboard &amp; Management</h1>
+        <p>Manage bookings, pet adoptions, services, and content updates</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="admin-stats-grid">
+          <div class="card admin-stat-card">
+            <h3 id="statBookings">Total Bookings: 4</h3>
+            <a href="#bookingsSection" class="btn btn-outline btn-sm">Manage Bookings</a>
+          </div>
+          <div class="card admin-stat-card">
+            <h3 id="statPets">Adoptable Pets: 2</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="btnQuickAddPet">Add / Edit Pet</button>
+          </div>
+          <div class="card admin-stat-card">
+            <h3>Services &amp; Pricing</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="btnUpdatePricing">Update Pricing</button>
+          </div>
+          <div class="card admin-stat-card">
+            <h3 id="statEnquiries">Enquiries: 3</h3>
+            <a href="#bookingsSection" class="btn btn-outline btn-sm">View Messages</a>
+          </div>
+        </div>
+
+        <div id="bookingsSection" class="admin-block">
+          <div class="admin-block-header">
+            <h2>PENDING BOOKINGS &amp; APPOINTMENTS</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="btnCreateBooking">+ Create New Booking</button>
+          </div>
+          <div class="table-responsive">
+            <table class="price-table admin-table">
+              <thead>
+                <tr>
+                  <th>Pet Owner</th>
+                  <th>Pet Type</th>
+                  <th>Service Requested</th>
+                  <th>Date &amp; Time</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-block">
+          <div class="admin-block-header">
+            <h2>PET ADOPTION MANAGEMENT</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddPetTop">+ Add New Pet Profile</button>
+          </div>
+          <div id="adminPetsGrid" class="admin-pets-grid"></div>
+        </div>
+
+        <div class="admin-block">
+          <div class="admin-block-header">
+            <h2>GALLERY IMAGE MANAGEMENT</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddGalleryTop">+ Add Gallery Photo</button>
+          </div>
+          <div id="adminGalleryGrid" class="admin-pets-grid"></div>
+        </div>
+
+        <div class="card admin-cms-card">
+          <h2>QUICK SETTINGS / CONTENT MANAGEMENT PANEL</h2>
+          <div class="admin-cms-grid">
+            <div>
+              <div class="form-group">
+                <label for="announcementInput">Quick Update Notice / Announcement</label>
+                <textarea id="announcementInput" rows="3" placeholder="Enter website notice banner here..."></textarea>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnPublishAnnouncement">Publish Announcement</button>
+            </div>
+            <div>
+              <p class="cms-sublabel">Service Status Toggle</p>
+              <div class="toggle-list">
+                <label class="inline-check">
+                  <input type="checkbox" id="toggleGrooming" />
+                  <span>Pet Grooming - Open</span>
+                </label>
+                <label class="inline-check">
+                  <input type="checkbox" id="toggleHotel" />
+                  <span>Pet Hotel - Full / 3 spots left</span>
+                </label>
+                <label class="inline-check">
+                  <input type="checkbox" id="toggleAdoption" />
+                  <span>Adoption - Accepting Applications</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal" id="bookingModal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" data-close-modal="bookingModal" aria-label="Close modal">&times;</button>
+        <h2 id="bookingModalTitle">Create New Booking</h2>
+        <form id="adminBookingForm">
+          <input type="hidden" id="abEditId" />
+          <div class="form-group">
+            <label for="abOwner">Pet Owner *</label>
+            <input type="text" id="abOwner" required />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="abEmail">Email *</label>
+              <input type="email" id="abEmail" required />
+            </div>
+            <div class="form-group">
+              <label for="abPhone">Phone *</label>
+              <input type="tel" id="abPhone" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="abPet">Pet Type *</label>
+              <input type="text" id="abPet" placeholder="e.g. Cat (Luna)" required />
+            </div>
+            <div class="form-group">
+              <label for="abService">Service Requested *</label>
+              <select id="abService" required>
+                <option value="Pet Hotel">Pet Hotel</option>
+                <option value="Full Grooming">Full Grooming</option>
+                <option value="Bath & Dry">Bath & Dry</option>
+                <option value="Day Stay">Day Stay</option>
+                <option value="Grooming">Grooming</option>
+                <option value="Adoption">Adoption</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="abDate">Date *</label>
+              <input type="date" id="abDate" required />
+            </div>
+            <div class="form-group">
+              <label for="abTime">Time *</label>
+              <input type="time" id="abTime" value="10:00" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="abStatus">Status</label>
+            <select id="abStatus">
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="abMessage">Notes</label>
+            <textarea id="abMessage" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Save Booking</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="viewBookingModal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" data-close-modal="viewBookingModal" aria-label="Close modal">&times;</button>
+        <h2>Booking Details</h2>
+        <div id="viewBookingBody" class="detail-list"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="petModal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" data-close-modal="petModal" aria-label="Close modal">&times;</button>
+        <h2 id="petModalTitle">Add New Pet Profile</h2>
+        <form id="adminPetForm">
+          <input type="hidden" id="apEditId" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="apName">Name *</label>
+              <input type="text" id="apName" required />
+            </div>
+            <div class="form-group">
+              <label for="apAge">Age *</label>
+              <input type="text" id="apAge" placeholder="e.g. 2 Years" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="apSpecies">Species *</label>
+              <select id="apSpecies">
+                <option value="Cat">Cat</option>
+                <option value="Dog">Dog</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="apStatus">Status *</label>
+              <select id="apStatus">
+                <option value="Available">Available</option>
+                <option value="Adopted">Adopted</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="apBreed">Breed *</label>
+            <input type="text" id="apBreed" placeholder="e.g. Domestic Short Hair" required />
+          </div>
+          <div class="form-group">
+            <label for="apVaccine">Vaccination *</label>
+            <input type="text" id="apVaccine" value="Fully Vaccinated" required />
+          </div>
+          <div class="form-group">
+            <label for="apImageFile">Upload Pet Photo</label>
+            <input type="file" id="apImageFile" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label for="apImageUrl">Or Image Path / URL</label>
+            <input type="text" id="apImageUrl" placeholder="e.g. images/pet-bella.jpg" />
+          </div>
+          <div id="apImagePreviewWrap" class="img-preview-box hidden">
+            <img id="apImagePreview" src="" alt="Pet preview" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Save Pet Profile</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="galleryEditModal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" data-close-modal="galleryEditModal" aria-label="Close modal">&times;</button>
+        <h2 id="galleryModalTitle">Update Gallery Photo</h2>
+        <form id="adminGalleryForm">
+          <input type="hidden" id="agEditId" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="agTitle">Title *</label>
+              <input type="text" id="agTitle" placeholder="e.g. After Grooming" required />
+            </div>
+            <div class="form-group">
+              <label for="agCategory">Category *</label>
+              <select id="agCategory">
+                <option value="grooming">Grooming</option>
+                <option value="hotel">Pet Hotel</option>
+                <option value="activities">Activities</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="agCaption">Caption *</label>
+            <textarea id="agCaption" rows="2" placeholder="Short description shown in lightbox..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="agImageFile">Upload Photo</label>
+            <input type="file" id="agImageFile" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label for="agImageUrl">Or Image Path / URL</label>
+            <input type="text" id="agImageUrl" placeholder="e.g. images/gallery-after.jpg" />
+          </div>
+          <div id="agImagePreviewWrap" class="img-preview-box hidden">
+            <img id="agImagePreview" src="" alt="Gallery preview" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Save Gallery Photo</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="pricingModal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" data-close-modal="pricingModal" aria-label="Close modal">&times;</button>
+        <h2>Update Services &amp; Pricing (RM)</h2>
+        <form id="adminPricingForm">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prBathSmall">Bath &amp; Dry (Small)</label>
+              <input type="number" id="prBathSmall" required />
+            </div>
+            <div class="form-group">
+              <label for="prBasicSmall">Basic Groom (Small)</label>
+              <input type="number" id="prBasicSmall" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prFullSmall">Full Groom (Small)</label>
+              <input type="number" id="prFullSmall" required />
+            </div>
+            <div class="form-group">
+              <label for="prNail">Nail Trim (All Sizes)</label>
+              <input type="number" id="prNail" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prStandardCat">Standard Stay (Cat/Night)</label>
+              <input type="number" id="prStandardCat" required />
+            </div>
+            <div class="form-group">
+              <label for="prComfortCat">Comfort Stay (Cat/Night)</label>
+              <input type="number" id="prComfortCat" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Save Pricing</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>About Pet Care Centre</h4>
+        <p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Lot+30863,+Jalan+Lapangan+Terbang,+Taman+Yayasan,+21300+Kuala+Terengganu,+Terengganu" target="_blank" rel="noopener noreferrer">
+            Lot 30863, Jalan Lapangan Terbang,<br />
+            Taman Yayasan, 21300<br />
+            Kuala Terengganu, Terengganu
+          </a>
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services & Pricing</a></li>
+          <li><a href="adopt.html">Adopt a Pet</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html">Pet Care Tips / Blog</a></li>
+          <li><a href="contact.html">Contact & Booking</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="admin.html">Admin Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Details</h4>
+        <p>Phone: <a href="tel:+60108450911">010-8450911</a></p>
+        <p>Email: <a href="mailto:contact@AyohCatPetHotel%26Spa.com?subject=Pet%20Care%20Centre%20Enquiry">contact@AyohCatPetHotel&amp;Spa.com</a></p>
+        <p>Hours: Mon - Sun (10.00 AM - 6.00 PM)</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PetCareCentre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
